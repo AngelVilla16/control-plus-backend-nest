@@ -44,4 +44,13 @@ export class MedicionesService {
     }
     return rows;
   }
+  async getHistorial(id_usuario:number){
+    const {rows} = await this.pool.query(`SELECT glucosa, momento as "Momento Glucosa", sistolica, diastolica, momento as "Momento Presión", fecha FROM mediciones WHERE id_usuario = $1 ORDER BY fecha DESC`, [id_usuario]);
+    
+    
+    if(rows.length === 0){
+      throw new BadRequestException('No hay registros.');
+    }
+    return rows;
+  }
 }

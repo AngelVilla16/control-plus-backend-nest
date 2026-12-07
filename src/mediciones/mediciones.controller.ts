@@ -29,4 +29,10 @@ export class MedicionesController {
     const id_usuario = req.user?.id_usuario;
     return await this.medicionesService.getPresionReciente(id_usuario);
   }
+
+  @Get('historial')
+  async getHitorial(@Req() req:any){
+    const id_usuario = req.user?.id_usuario;
+    return await this.medicionesService.getHistorial(id_usuario);
+  }
 }
